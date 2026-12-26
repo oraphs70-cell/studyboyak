@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>스터디처방전 | 온라인 관리형 독서실</title>
+  <!-- Tailwind CSS 로드 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 폰트: Pretendard & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    /* 모든 모바일 기기 및 브라우저에서 한글 단어 단위 줄바꿈 강제 적용 */
+    body, h1, h2, h3, p, a, button, li, span, label {
+      word-break: keep-all !important;
+      overflow-wrap: break-word !important;
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f4c5c 100%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- 상단 네비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-black text-xl text-slate-900 tracking-tight">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-emerald-600 text-white text-sm">Rx</span>
+        스터디처방전
+      </a>
+      <a href="#apply" class="px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm">
+        3일 무료 체험
+      </a>
+    </div>
+  </header>
+
+  <!-- 1. 히어로 섹션 (메인 배너) -->
+  <section class="gradient-bg text-white py-20 sm:py-28 px-4 sm:px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs sm:text-sm font-semibold mb-6">
+        오픈 기념 선착순 얼리버드 특가 진행 중
+      </span>
+      <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight mb-6">
+        혼자 하면 3일 만에 무너지지만,<br />
+        <span class="text-emerald-400">제대로 처방받으면</span> 합격까지 갑니다.
+      </h1>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+        중·고등학생부터 성인 수험생, 직장인 자격증 준비생까지!<br class="hidden sm:block" />
+        무너진 공부 습관에 확실한 처방을 내리는 온라인 관리형 독서실 <strong>스터디처방전</strong>.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#apply" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-lg transition shadow-lg shadow-emerald-500/25">
+          3일 무료 체험 신청하기
+        </a>
+        <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-lg border border-white/20 transition">
+          오픈 특가 요금제 보기
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 공감 및 문제 제기 -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 bg-white">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">
+          혹시 지금 이런 고민 중이신가요?
+        </h2>
+        <p class="text-slate-500">공부는 '의지'가 아니라 '환경'과 '처방'입니다.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="text-3xl mb-3">📱</div>
+          <h3 class="font-bold text-lg mb-2 text-slate-900">자꾸 손이 가는 스마트폰</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">독서실에 앉아 있어도 10분마다 SNS와 유튜브를 보느라 하루 순공시간이 2시간도 안 되시나요?</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="text-3xl mb-3">😟</div>
+          <h3 class="font-bold text-lg mb-2 text-slate-900">불안한 학부모님</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">아이가 방에서 인강을 듣는지, 게임을 하는지 알 수 없어 매일 잔소리만 늘어가시나요?</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100">
+          <div class="text-3xl mb-3">😴</div>
+          <h3 class="font-bold text-lg mb-2 text-slate-900">퇴근 후 무너지는 루틴</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">자격증 시험은 다가오는데 퇴근하면 지쳐서 침대로 직행하는 일상이 반복되시나요?</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 3가지 특별 처방 -->
+  <section class="py-16 sm:py-20 px-4 sm:px-6 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-emerald-600 font-bold text-sm tracking-wide uppercase">Why Study Prescription</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2">
+          스터디처방전만의 3가지 특별 처방
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- 처방 1 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs mb-4">처방 01</span>
+          <h3 class="text-xl font-black text-slate-900 mb-3">내 스타일에 맞는 2트랙 분리</h3>
+          <ul class="text-slate-600 text-sm space-y-3 leading-relaxed">
+            <li><strong class="text-slate-900">A관 [스파르타 집중관]:</strong> 중·고등학생 및 전업 수험생. 정해진 교시제와 지각/결석 즉시 알림으로 빈틈없는 감독!</li>
+            <li><strong class="text-slate-900">B관 [자율 루틴관]:</strong> 직장인 및 자격증 준비생. 개인 일정에 맞춘 목표 시간 달성제 & 동기부여 리워드!</li>
+          </ul>
+        </div>
+        <!-- 처방 2 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs mb-4">처방 02</span>
+          <h3 class="text-xl font-black text-slate-900 mb-3">꼼수 불가! 45도 측면 캠</h3>
+          <p class="text-slate-600 text-sm leading-relaxed mb-3">
+            얼굴만 나오는 정면 샷이 아닙니다. <strong>'손, 책상, 상반신, 모니터'</strong>가 한 화면에 모두 들어오는 45도 앵글로 몰입도를 극대화합니다.
+          </p>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            자리 비움 시 채팅 보고 필수! 5분 이상 무응답 시 즉시 경고가 부여됩니다.
+          </p>
+        </div>
+        <!-- 처방 3 -->
+        <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs mb-4">처방 03</span>
+          <h3 class="text-xl font-black text-slate-900 mb-3">데이터 관리 & 주간 리포트</h3>
+          <ul class="text-slate-600 text-sm space-y-2.5 leading-relaxed">
+            <li>✅ <strong>매일 아침:</strong> 기상 인증 & 플래너 제출</li>
+            <li>✅ <strong>매일 밤:</strong> 순공시간 기록 & 마감 인증</li>
+            <li>✅ <strong>중·고등학생 전용:</strong> 매주 일요일 학부모님께 출결·순공시간 <strong>주간 리포트 발송</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 요금제 안내 -->
+  <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-slate-200/70">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-14">
+        <span class="text-emerald-600 font-bold text-sm">오픈 기념 얼리버드 할인</span>
+        <h2 class="text-2xl sm:text-4xl font-black text-slate-900 mt-2 mb-3">
+          오프라인 독서실 비용으로 집에서 밀착 관리까지
+        </h2>
+        <p class="text-slate-500 text-sm sm:text-base">첫 달 등록 전, <strong>3일 무료 체험</strong>으로 먼저 경험해 보고 결정하세요.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- 종일 관리반 -->
+        <div class="relative p-8 rounded-3xl border-2 border-emerald-500 bg-emerald-50/30 shadow-md">
+          <span class="absolute -top-3.5 left-8 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            BEST · 전업 수험생 / 방학 학생
+          </span>
+          <h3 class="text-2xl font-black text-slate-900 mb-1">종일 관리반</h3>
+          <p class="text-slate-600 text-sm mb-6">A관(스파르타) / B관(자율 루틴) 선택</p>
+          <div class="mb-6">
+            <span class="text-slate-400 line-through text-sm font-semibold">정가 월 150,000원</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-4xl font-black text-slate-900">119,000</span>
+              <span class="text-slate-700 font-bold">원 / 월</span>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 mb-8">
+            <li class="flex items-center gap-2">✔️ 평일·주말 <strong>08:30 ~ 23:00</strong> 무제한 이용</li>
+            <li class="flex items-center gap-2">✔️ 45도 측면 캠 실시간 감독 & 지각 알림</li>
+            <li class="flex items-center gap-2">✔️ 일일 플래너 인증 & 순공시간 기록</li>
+            <li class="flex items-center gap-2">✔️ 학생 대상 학부모 주간 리포트 발송</li>
+          </ul>
+          <a href="#apply" class="block w-full text-center py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+            3일 무료 체험 신청하기
+          </a>
+        </div>
+
+        <!-- 저녁/주말 루틴반 -->
+        <div class="p-8 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3">
+            직장인 / 학기 중 중·고등학생
+          </span>
+          <h3 class="text-2xl font-black text-slate-900 mb-1">저녁/주말 루틴반</h3>
+          <p class="text-slate-600 text-sm mb-6">하교·퇴근 후 흔들리지 않는 공부 루틴</p>
+          <div class="mb-6">
+            <span class="text-slate-400 line-through text-sm font-semibold">정가 월 99,000원</span>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span class="text-4xl font-black text-slate-900">79,000</span>
+              <span class="text-slate-700 font-bold">원 / 월</span>
+            </div>
+          </div>
+          <ul class="space-y-3 text-sm text-slate-700 mb-8 flex-1">
+            <li class="flex items-center gap-2">✔️ 평일 <strong>17:00 ~ 24:00</strong> + 주말 종일 이용</li>
+            <li class="flex items-center gap-2">✔️ 야근·회식 시 사전 휴식권(주 1~2회) 허용</li>
+            <li class="flex items-center gap-2">✔️ 주간 순공시간 리포트 & 달성 리워드</li>
+            <li class="flex items-center gap-2">✔️ 학생 하교 후 1차 출석 체크 및 알림</li>
+          </ul>
+          <a href="#apply" class="block w-full text-center py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition">
+            3일 무료 체험 신청하기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 간편 신청 폼 (클릭 시 안내 모달/카카오톡 연결) -->
+  <section id="apply" class="py-16 sm:py-24 px-4 sm:px-6 bg-slate-900 text-white">
+    <div class="max-w-xl mx-auto">
+      <div class="text-center mb-10">
+        <h2 class="text-2xl sm:text-3xl font-black mb-3">3일 무료 체험 신청하기</h2>
+        <p class="text-slate-400 text-sm">
+          아래 내용을 남겨주시면 확인 후 카카오톡/문자로<br />
+          <strong>줌(Zoom) 체험 입장 링크</strong>를 보내드립니다.
+        </p>
+      </div>
+
+      <form id="applyForm" class="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-2xl space-y-4">
+        <div>
+          <label class="block text-sm font-semibold text-slate-200 mb-1.5">이름</label>
+          <input type="text" id="userName" required placeholder="예: 홍길동"
+            class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div>
+          <label class="block text-sm font-semibold text-slate-200 mb-1.5">연락처</label>
+          <input type="tel" id="userPhone" required placeholder="예: 010-1234-5678"
+            class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-200 mb-1.5">소속</label>
+            <select id="userGroup" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+              <option value="중·고등학생">중·고등학생</option>
+              <option value="성인 수험생">성인 수험생 (공시/편입/N수)</option>
+              <option value="직장인 자격증">직장인 자격증 준비생</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-200 mb-1.5">희망 반</label>
+            <select id="userTrack" class="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white focus:outline-none focus:border-emerald-500">
+              <option value="A관 종일 관리반">A관 종일 관리반</option>
+              <option value="B관 종일 관리반">B관 종일 관리반</option>
+              <option value="저녁/주말 루틴반">저녁/주말 루틴반</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full mt-2 py-4 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base sm:text-lg transition cursor-pointer">
+          무료 체험 신청서 복사하고 카톡 보내기
+        </button>
+
+        <!-- 실제 운영 시 아래 href에 카카오톡 오픈채팅 링크를 넣으세요 -->
+        <a id="kakaoLink" href="https://open.kakao.com/me/studyboyak" target="_blank" rel="noopener noreferrer"
+          class="block w-full text-center py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm transition">
+          💬 카카오톡으로 바로 1:1 문의하기
+        </a>
+      </form>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="bg-slate-950 text-slate-500 py-10 px-4 text-center text-xs">
+    <p class="font-bold text-slate-300 text-sm mb-2">스터디처방전 (Study Prescription)</p>
+    <p>온라인 관리형 독서실 · A관 스파르타 집중관 / B관 자율 루틴관</p>
+    <p class="mt-2">© 2026 스터디처방전. All rights reserved.</p>
+  </footer>
+
+  <!-- 신청 완료 안내 모달 (alert 대체) -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4">
+    <div class="bg-white text-slate-900 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3">✓</div>
+      <h3 class="font-black text-lg mb-2">신청 내용이 복사되었습니다!</h3>
+      <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        아래 버튼을 눌러 카카오톡 오픈채팅에 <strong>붙여넣기(전송)</strong> 해주시면<br />
+        빠르게 줌(Zoom) 체험 링크를 보내드리겠습니다.
+      </p>
+      <div class="flex flex-col gap-2">
+        <a href="https://open.kakao.com/me/studyboyak" target="_blank" rel="noopener noreferrer"
+          class="w-full py-3 rounded-xl bg-yellow-400 hover:bg-yellow-300 text-slate-950 font-bold text-sm">
+          카카오톡 오픈채팅 열기
+        </a>
+        <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">
+          닫기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('applyForm');
+    const modal = document.getElementById('modal');
+    // 2단계에서 복사한 구글 시트 웹 앱 URL을 아래 따옴표 안에 붙여넣으세요
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbz-efq3VArGhaFOucXFRew7Bhnw6d8SdTgHPYlWdLtyPiVCL98DQRgC_RjSAgfLKaBb/exec';
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const group = document.getElementById('userGroup').value;
+      const track = document.getElementById('userTrack').value;
+
+      // 구글 시트 DB로 데이터 자동 전송 (백그라운드)
+      if (GOOGLE_SHEET_URL && !GOOGLE_SHEET_URL.includes('여기에_')) {
+        fetch(GOOGLE_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, phone, group, track })
+        }).catch(err => console.error('DB 저장 실패:', err));
+      }
+
+      const text = `[스터디처방전 3일 무료 체험 신청]\n- 이름: ${name}\n- 연락처: ${phone}\n- 소속: ${group}\n- 희망 반: ${track}`;
+
+      // 클립보드 복사 (iFrame 호환 execCommand 방식)
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        console.error('복사 실패:', err);
+      }
+      document.body.removeChild(textarea);
+
+      // 모달 표시
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
