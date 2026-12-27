@@ -23,6 +23,24 @@
     .gradient-bg {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f4c5c 100%);
     }
+    /* 애니메이션 배너 전용 키프레임 */
+    @keyframes spPulseBorder {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); border-color: rgba(16, 185, 129, 0.5); }
+      50% { box-shadow: 0 0 18px 2px rgba(16, 185, 129, 0.25); border-color: rgba(52, 211, 153, 0.95); }
+    }
+    @keyframes spFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    @keyframes spFillBar {
+      0% { width: 15%; }
+      65%, 100% { width: 100%; }
+    }
+    .sp-cam-active { animation: spPulseBorder 2.6s ease-in-out infinite; }
+    .sp-float-1 { animation: spFloat 3s ease-in-out infinite; }
+    .sp-float-2 { animation: spFloat 3.4s ease-in-out 0.4s infinite; }
+    .sp-float-3 { animation: spFloat 3.2s ease-in-out 0.8s infinite; }
+    .sp-fill-bar { animation: spFillBar 3.2s ease-out infinite; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
@@ -139,7 +157,7 @@
     </div>
   </section>
 
-  <!-- 4. 요금제 안내 -->
+  <!-- 4. 요금제 안내 (별도 섹션 분리) -->
   <section id="pricing" class="py-16 sm:py-24 px-4 sm:px-6 bg-white border-t border-slate-200/70">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-14">
@@ -155,78 +173,179 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <!-- 종일 관리반 -->
-        <div class="relative p-7 rounded-3xl border-2 border-emerald-500 bg-emerald-50/30 shadow-md flex flex-col">
-          <span class="absolute -top-3.5 left-6 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
-            BEST · 전업 수험생 / 학생
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- 평일 오전반 -->
+        <div class="relative p-6 rounded-3xl border-2 border-emerald-500 bg-emerald-50/30 shadow-md flex flex-col">
+          <span class="absolute -top-3.5 left-5 px-3 py-1 rounded-full bg-emerald-600 text-white text-xs font-bold">
+            BEST · 얼리버드
           </span>
-          <h3 class="text-xl font-black text-slate-900 mb-1">종일 관리반</h3>
-          <p class="text-slate-600 text-sm mb-5">평일 08:30 ~ 17:30</p>
-          <div class="mb-6">
-            <div class="text-slate-400 line-through text-sm font-medium mb-0.5">정가 120,000원</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1">평일 오전반</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mb-4">평일 07:30 ~ 12:30</p>
+          <div class="mb-5">
+            <div class="text-slate-400 line-through text-xs font-medium mb-0.5">정가 60,000원</div>
             <div class="flex items-baseline gap-1">
-              <span class="text-3xl font-black text-slate-900">80,000</span>
+              <span class="text-3xl font-black text-slate-900">40,000</span>
               <span class="text-slate-700 font-bold text-sm">원 / 월</span>
             </div>
           </div>
-          <ul class="space-y-2.5 text-sm text-slate-700 mb-7 flex-1">
-            <li class="flex items-start gap-2 whitespace-nowrap">✔️ 평일 <strong>08:30 ~ 17:30</strong> 실시간 관리</li>
-            <li class="flex items-start gap-2">✔️ 45도 측면 캠 감독 & 지각 알림</li>
-            <li class="flex items-start gap-2">✔️ 일일 플래너 인증 & 순공시간 기록</li>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li class="flex items-start gap-1.5">✔️ 평일 <strong>07:30~12:30</strong> 관리</li>
+            <li class="flex items-start gap-1.5">✔️ 45도 측면 캠 & 지각 알림</li>
+            <li class="flex items-start gap-1.5">✔️ 기상 인증 & 오전 집중</li>
           </ul>
-          <a href="#apply" class="block w-full text-center py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
-            이 반 선택하러 가기
+          <a href="#apply" class="block w-full text-center py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition">
+            이 반 선택하기
           </a>
         </div>
 
-        <!-- 저녁 루틴반 -->
-        <div class="p-7 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
+        <!-- 평일 오후반 -->
+        <div class="p-6 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold mb-3">
+            전업 수험생 / 학생
+          </span>
+          <h3 class="text-lg font-black text-slate-900 mb-1">평일 오후반</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mb-4">평일 13:30 ~ 18:30</p>
+          <div class="mb-5">
+            <div class="text-slate-400 line-through text-xs font-medium mb-0.5">정가 60,000원</div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-black text-slate-900">40,000</span>
+              <span class="text-slate-700 font-bold text-sm">원 / 월</span>
+            </div>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li class="flex items-start gap-1.5">✔️ 평일 <strong>13:30~18:30</strong> 관리</li>
+            <li class="flex items-start gap-1.5">✔️ 식곤증 방지 실시간 감독</li>
+            <li class="flex items-start gap-1.5">✔️ 순공시간 기록 & 리포트</li>
+          </ul>
+          <a href="#apply" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            이 반 선택하기
+          </a>
+        </div>
+
+        <!-- 평일 저녁반 -->
+        <div class="p-6 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
           <span class="inline-block w-fit px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold mb-3">
-            직장인 / 학기 중 학생
+            직장인 / 학기 중
           </span>
-          <h3 class="text-xl font-black text-slate-900 mb-1">저녁 루틴반</h3>
-          <p class="text-slate-600 text-sm mb-5">평일 19:00 ~ 24:00</p>
-          <div class="mb-6">
-            <div class="text-slate-400 line-through text-sm font-medium mb-0.5">정가 80,000원</div>
-            <div class="flex items-baseline gap-1">
-              <span class="text-3xl font-black text-slate-900">50,000</span>
-              <span class="text-slate-700 font-bold text-sm">원 / 월</span>
-            </div>
-          </div>
-          <ul class="space-y-2.5 text-sm text-slate-700 mb-7 flex-1">
-            <li class="flex items-start gap-2 whitespace-nowrap">✔️ 평일 <strong>19:00 ~ 24:00</strong> 집중 루틴</li>
-            <li class="flex items-start gap-2">✔️ 야근·회식 시 사전 휴식권 허용</li>
-            <li class="flex items-start gap-2">✔️ 주간 순공시간 리포트 & 달성 리워드</li>
-          </ul>
-          <a href="#apply" class="block w-full text-center py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-            이 반 선택하러 가기
-          </a>
-        </div>
-
-        <!-- 주말반 -->
-        <div class="p-7 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
-          <span class="inline-block w-fit px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3">
-            주말 벼락치기 / 복습
-          </span>
-          <h3 class="text-xl font-black text-slate-900 mb-1">주말반</h3>
-          <p class="text-slate-600 text-sm mb-5">토·일 08:30 ~ 17:30</p>
-          <div class="mb-6">
-            <div class="text-slate-400 line-through text-sm font-medium mb-0.5">정가 50,000원</div>
+          <h3 class="text-lg font-black text-slate-900 mb-1">평일 저녁반</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mb-4">평일 19:30 ~ 23:30</p>
+          <div class="mb-5">
+            <div class="text-slate-400 line-through text-xs font-medium mb-0.5">정가 50,000원</div>
             <div class="flex items-baseline gap-1">
               <span class="text-3xl font-black text-slate-900">30,000</span>
               <span class="text-slate-700 font-bold text-sm">원 / 월</span>
             </div>
           </div>
-          <ul class="space-y-2.5 text-sm text-slate-700 mb-7 flex-1">
-            <li class="flex items-start gap-2 whitespace-nowrap">✔️ 토·일 <strong>08:30 ~ 17:30</strong> 실시간 관리</li>
-            <li class="flex items-start gap-2">✔️ 느슨해지는 주말 공부 습관 고정</li>
-            <li class="flex items-start gap-2">✔️ 다른 반과 함께 들으면 <strong>1만원 할인!</strong></li>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li class="flex items-start gap-1.5">✔️ 평일 <strong>19:30~23:30</strong> 루틴</li>
+            <li class="flex items-start gap-1.5">✔️ 야근·회식 사전 휴식권</li>
+            <li class="flex items-start gap-1.5">✔️ 퇴근·하교 후 몰입 고정</li>
           </ul>
-          <a href="#apply" class="block w-full text-center py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
-            이 반 선택하러 가기
+          <a href="#apply" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            이 반 선택하기
           </a>
         </div>
+
+        <!-- 휴일반 -->
+        <div class="p-6 rounded-3xl border border-slate-200 bg-white shadow-sm flex flex-col">
+          <span class="inline-block w-fit px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold mb-3">
+            주말 벼락치기 / 복습
+          </span>
+          <h3 class="text-lg font-black text-slate-900 mb-1">휴일반</h3>
+          <p class="text-slate-600 text-xs sm:text-sm mb-4">토·일 08:30 ~ 17:30</p>
+          <div class="mb-5">
+            <div class="text-slate-400 line-through text-xs font-medium mb-0.5">정가 50,000원</div>
+            <div class="flex items-baseline gap-1">
+              <span class="text-3xl font-black text-slate-900">30,000</span>
+              <span class="text-slate-700 font-bold text-sm">원 / 월</span>
+            </div>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li class="flex items-start gap-1.5">✔️ 토·일 <strong>08:30~17:30</strong> 관리</li>
+            <li class="flex items-start gap-1.5">✔️ 주말 공부 습관 완벽 고정</li>
+            <li class="flex items-start gap-1.5">✔️ 다른 반 병행 시 <strong>1만원 할인!</strong></li>
+          </ul>
+          <a href="#apply" class="block w-full text-center py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+            이 반 선택하기
+          </a>
+        </div>
+      </div>
+
+      <!-- 애니메이션 배너 영역 (Zoom 수업 목업 + 주간 리포트 만족 학부모님 카드) -->
+      <div class="mt-16">
+        <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-slate-200 bg-slate-900 shadow-2xl">
+          <!-- 상단 Zoom 윈도우 바 -->
+          <div class="flex items-center justify-between px-4 py-2.5 bg-slate-950 border-b border-slate-800">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="ml-2 text-[11px] sm:text-xs font-semibold text-slate-300">스터디처방전 A관 · 실시간 45도 측면 캠 감독 중</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-400 text-[10px] sm:text-xs font-bold">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping"></span>
+              LIVE
+            </span>
+          </div>
+
+          <!-- 배너 메인 컨텐츠 (좌: 줌 수업 시뮬레이션 / 우: 리포트 만족 학부모님 카드) -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 p-5 sm:p-7 items-center bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/60">
+            <div class="md:col-span-7 grid grid-cols-2 gap-3">
+              <div class="relative aspect-video rounded-xl bg-slate-800 border border-emerald-500/40 overflow-hidden flex flex-col items-center justify-center p-2 sp-cam-active">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center text-xl sm:text-2xl mb-1 sp-float-1">📚</div>
+                <span class="text-[11px] text-emerald-300 font-semibold">45도 측면 집중 모드</span>
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-medium">김지훈 (고2 · A관)</span>
+              </div>
+              <div class="relative aspect-video rounded-xl bg-slate-800 border border-slate-700 overflow-hidden flex flex-col items-center justify-center p-2">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-xl sm:text-2xl mb-1 sp-float-2">✍️</div>
+                <span class="text-[11px] text-sky-300 font-semibold">플래너 실시간 인증</span>
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-medium">이수민 (공시생 · A관)</span>
+              </div>
+              <div class="relative aspect-video rounded-xl bg-slate-800 border border-slate-700 overflow-hidden flex flex-col items-center justify-center p-2">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-xl sm:text-2xl mb-1 sp-float-3">💻</div>
+                <span class="text-[11px] text-amber-300 font-semibold">퇴근 후 루틴 달성</span>
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-medium">박민수 (자격증 · B관)</span>
+              </div>
+              <div class="relative aspect-video rounded-xl bg-emerald-950/80 border border-emerald-500/60 overflow-hidden flex flex-col items-center justify-center p-2">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-emerald-500 text-slate-950 flex items-center justify-center text-lg sm:text-xl font-black mb-1 animate-pulse">Rx</div>
+                <span class="text-[11px] text-emerald-300 font-bold">매니저 상시 모니터링</span>
+                <span class="absolute bottom-1.5 left-1.5 px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">호스트 (관리자)</span>
+              </div>
+            </div>
+
+            <div class="md:col-span-5 bg-white text-slate-900 rounded-2xl p-5 shadow-lg">
+              <div class="flex items-center gap-3 mb-3">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 border-2 border-emerald-500 flex items-center justify-center text-2xl shrink-0 sp-float-1">
+                  😊
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-black text-sm text-slate-900">김○○ 어머님</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold">고2 학부모</span>
+                  </div>
+                  <div class="text-amber-400 text-xs mt-0.5">★★★★★</div>
+                </div>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mb-3 font-medium">
+                "방에서 공부하는지 늘 불안했는데, 매주 일요일 받아보는 <strong class="text-emerald-700">주간 출결·순공 리포트</strong> 덕분에 이제는 잔소리 없이 믿고 맡깁니다!"
+              </p>
+              <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 space-y-1.5 text-[11px]">
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-500 font-semibold">📊 이번 주 순공시간</span>
+                  <span class="text-emerald-700 font-black">38시간 20분</span>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-slate-500 font-semibold">✅ 출석률</span>
+                  <span class="text-slate-900 font-bold">100% (지각 0회)</span>
+                </div>
+                <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden mt-1">
+                  <div class="h-full bg-emerald-500 rounded-full sp-fill-bar"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-2.5 text-center">※ 실제 줌(Zoom) 수업 화면 영상이나 학부모님 사진이 준비되면 위 영역에 바로 교체하실 수 있습니다.</p>
       </div>
     </div>
   </section>
@@ -273,27 +392,36 @@
           <div class="space-y-2.5">
             <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-500 cursor-pointer transition">
               <span class="flex items-center gap-3">
-                <input type="checkbox" name="tracks" value="종일 관리반 (평일 08:30~17:30)" data-price="80000" checked
+                <input type="checkbox" name="tracks" value="평일 오전반 (07:30~12:30)" data-price="40000" checked
                   class="w-4 h-4 accent-emerald-500 rounded" />
-                <span class="text-sm font-semibold">종일 관리반 <span class="text-slate-400 font-normal text-xs">(평일 08:30~17:30)</span></span>
+                <span class="text-sm font-semibold">평일 오전반 <span class="text-slate-400 font-normal text-xs">(07:30~12:30)</span></span>
               </span>
-              <span class="text-sm font-bold text-emerald-400">80,000원</span>
+              <span class="text-sm font-bold text-emerald-400">40,000원</span>
             </label>
 
             <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-500 cursor-pointer transition">
               <span class="flex items-center gap-3">
-                <input type="checkbox" name="tracks" value="저녁 루틴반 (평일 19:00~24:00)" data-price="50000"
+                <input type="checkbox" name="tracks" value="평일 오후반 (13:30~18:30)" data-price="40000"
                   class="w-4 h-4 accent-emerald-500 rounded" />
-                <span class="text-sm font-semibold">저녁 루틴반 <span class="text-slate-400 font-normal text-xs">(평일 19:00~24:00)</span></span>
+                <span class="text-sm font-semibold">평일 오후반 <span class="text-slate-400 font-normal text-xs">(13:30~18:30)</span></span>
               </span>
-              <span class="text-sm font-bold text-emerald-400">50,000원</span>
+              <span class="text-sm font-bold text-emerald-400">40,000원</span>
             </label>
 
             <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-500 cursor-pointer transition">
               <span class="flex items-center gap-3">
-                <input type="checkbox" name="tracks" value="주말반 (토·일 08:30~17:30)" data-price="30000"
+                <input type="checkbox" name="tracks" value="평일 저녁반 (19:30~23:30)" data-price="30000"
                   class="w-4 h-4 accent-emerald-500 rounded" />
-                <span class="text-sm font-semibold">주말반 <span class="text-slate-400 font-normal text-xs">(토·일 08:30~17:30)</span></span>
+                <span class="text-sm font-semibold">평일 저녁반 <span class="text-slate-400 font-normal text-xs">(19:30~23:30)</span></span>
+              </span>
+              <span class="text-sm font-bold text-emerald-400">30,000원</span>
+            </label>
+
+            <label class="flex items-center justify-between p-3.5 rounded-xl bg-slate-800 border border-slate-700 hover:border-emerald-500 cursor-pointer transition">
+              <span class="flex items-center gap-3">
+                <input type="checkbox" name="tracks" value="휴일반 (토·일 08:30~17:30)" data-price="30000"
+                  class="w-4 h-4 accent-emerald-500 rounded" />
+                <span class="text-sm font-semibold">휴일반 <span class="text-slate-400 font-normal text-xs">(토·일 08:30~17:30)</span></span>
               </span>
               <span class="text-sm font-bold text-emerald-400">30,000원</span>
             </label>
@@ -304,7 +432,7 @@
         <div class="p-4 rounded-xl bg-slate-800/80 border border-emerald-500/30 space-y-1.5 text-sm">
           <div class="flex justify-between text-slate-300">
             <span>선택 수강료 합계</span>
-            <span id="subtotalText">80,000원</span>
+            <span id="subtotalText">40,000원</span>
           </div>
           <div id="discountRow" class="hidden justify-between text-emerald-400 font-semibold">
             <span>2개 이상 동시 수강 할인</span>
@@ -312,7 +440,7 @@
           </div>
           <div class="flex justify-between items-baseline pt-2 border-t border-slate-700">
             <span class="font-bold text-white">최종 결제 예상 금액</span>
-            <span id="totalText" class="text-xl font-black text-emerald-400">80,000원</span>
+            <span id="totalText" class="text-xl font-black text-emerald-400">40,000원</span>
           </div>
         </div>
 
@@ -431,7 +559,6 @@
         .map(cb => cb.value);
 
       if (selectedTracks.length === 0) {
-        alert('희망 반을 1개 이상 선택해 주세요!');
         return;
       }
 
@@ -493,7 +620,6 @@
       textarea.select();
       try {
         document.execCommand('copy');
-        alert('입금 계좌번호(우리은행 1002068157437)가 복사되었습니다!');
       } catch (err) {
         console.error('계좌 복사 실패:', err);
       }
